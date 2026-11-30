@@ -5,6 +5,10 @@ export const UTM_STORAGE_KEY = "cloudstudy_landing_utm_v1";
 export const CONSENT_COOKIE_NAME = "cloudstudy_landing_marketing_consent";
 export const CONSENT_METRICS = ["shown", "accepted", "rejected"] as const;
 export type ConsentMetric = (typeof CONSENT_METRICS)[number];
+// Clouds announced as "coming soon": the landing only counts which one visitors ask for.
+export const CLOUD_INTERESTS = ["azure", "google-cloud"] as const;
+export type CloudInterest = (typeof CLOUD_INTERESTS)[number];
+export const CLOUD_INTEREST_STORAGE_KEY = "cloudstudy_landing_cloud_interest_v1";
 export const UTM_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_id"] as const;
