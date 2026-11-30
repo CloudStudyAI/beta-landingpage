@@ -1,5 +1,6 @@
 import { AppSection } from "../components/launch/app-section";
 import { CertificationPathsSection } from "../components/launch/certification-paths-section";
+import { ComingCloudsSection } from "../components/launch/coming-clouds-section";
 import { DashboardScrollFilm } from "../components/launch/dashboard-scroll-film";
 import { FaqSection } from "../components/launch/faq-section";
 import { FinalCtaSection } from "../components/launch/final-cta-section";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <LabsSection />
       <div id="plataforma" className="scroll-mt-24 bg-white">
         <CertificationPathsSection />
+        <ComingCloudsSection />
       </div>
       <PricingSection />
       <TestimonialsSection />

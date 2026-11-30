@@ -310,3 +310,18 @@ test("a seção de laboratórios diz que é simulação e só cita as certifica�
   const page = fs.readFileSync(path.join(__dirname, "../app/page.tsx"), "utf8");
   assert.match(page, /<LabsSection \/>/);
 });
+
+test("o aviso de outras clouds conta o interesse sem identificar o visitante", () => {
+  const route = fs.readFileSync(path.join(__dirname, "..", "app", "api", "cloud-interest", "route.ts"), "utf8");
+  const section = fs.readFileSync(path.join(__dirname, "..", "components", "launch", "coming-clouds-section.tsx"), "utf8");
+
+  assert.deepEqual([...tracking.CLOUD_INTERESTS], ["azure", "google-cloud"]);
+  assert.match(route, /CLOUD_INTERESTS\.includes/);
+  assert.doesNotMatch(route, /headers\.get|cookies\(|\bip\b.*request/);
+  // Sem e-mail nem formulário: só o toque é contado, e o Pixel só depois do aceite.
+  assert.doesNotMatch(section, /<input|<form|type="email"/);
+  assert.match(section, /readMarketingConsent\(document\.cookie\) === "accepted"/);
+  // Sem data prometida, sem arte dos provedores e sem a frase de vínculo vetada.
+  assert.doesNotMatch(section, /20\d\d|janeiro|fevereiro|março|semana que vem|next\/image|<img/i);
+  assert.doesNotMatch(section, /independente|oficial|parceir|afiliad/i);
+});
