@@ -1,7 +1,8 @@
-import { ArrowRight, Check, Flame } from "lucide-react";
+import { ArrowRight, Check, Gift } from "lucide-react";
 
 import { SIGNUP_URL, START_URL } from "../../lib/launch-links";
 import { ALL_ACCESS_MONTHLY_CENTS, LIFETIME_PRICES_CENTS, PROMO, currentCents, formatBrl } from "../../lib/launch-pricing";
+import { LightString, Snowfall, SnowDrift } from "./christmas";
 
 const freeFeatures = [
   "Aulas selecionadas da certificação",
@@ -48,20 +49,27 @@ export function PricingSection() {
   const lifetimeFrom = Math.min(...lifetimeOffers.map((offer) => currentCents(offer.code, offer.cents)));
 
   return (
-    <section id="planos" aria-labelledby="pricing-title" className="scroll-mt-24 bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+    <section id="planos" aria-labelledby="pricing-title" className={`relative isolate scroll-mt-24 overflow-hidden px-5 py-16 sm:px-8 sm:py-20 lg:py-24 ${PROMO ? "bg-[radial-gradient(110%_70%_at_50%_0%,#16306b_0%,#0a1430_48%,#060b1a_100%)] pt-36 sm:pt-40 lg:pt-44" : "bg-white"}`}>
+      {PROMO ? (
+        <>
+          <div className="absolute inset-0 -z-10"><Snowfall count={34} /></div>
+          <LightString count={25} waves={5} />
+          <SnowDrift />
+        </>
+      ) : null}
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
           {PROMO ? (
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-900">
-              <Flame aria-hidden="true" className="h-4 w-4 text-amber-600" />
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#ff5a5f]/50 bg-[#ff5a5f]/15 px-4 py-2 text-sm font-bold text-[#ffd9da]">
+              <Gift aria-hidden="true" className="h-4 w-4 text-[#ff8a8d]" />
               {PROMO.title}
-              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-amber-950">{PROMO.discountLabel}</span>
+              <span className="rounded-full bg-[#ff5a5f] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white">{PROMO.discountLabel}</span>
             </p>
           ) : null}
-          <h2 id="pricing-title" className="text-balance font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.05em] text-[#0b2a6f] sm:text-5xl">
-            Comece grátis. Libere tudo quando quiser.
+          <h2 id="pricing-title" className={`text-balance font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-5xl ${PROMO ? "text-white" : "text-[#0b2a6f]"}`}>
+            {PROMO ? <>Preços de Natal até <span className="bg-gradient-to-r from-[#8be0ff] to-[#ffd166] bg-clip-text text-transparent">{PROMO.endsLabel.split(",")[0]}</span>.</> : "Comece grátis. Libere tudo quando quiser."}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+          <p className={`mx-auto mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8 ${PROMO ? "text-slate-300" : "text-slate-600"}`}>
             Experimente uma amostra de cada certificação sem cartão de crédito e escolha o plano só depois de conhecer a plataforma.
           </p>
         </div>
@@ -92,6 +100,7 @@ export function PricingSection() {
           </article>
 
           <article className={`${cardBase} border-[#1479ff] shadow-[0_18px_40px_-28px_rgba(20,121,255,0.55)]`}>
+            {PROMO ? <span className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full bg-[#c1272d] px-3 py-1 text-[0.6875rem] font-extrabold uppercase tracking-wide text-white shadow-[0_8px_20px_-8px_rgba(193,39,45,0.9)]"><Gift aria-hidden="true" className="h-3 w-3" /> Preço de Natal</span> : null}
             <h3 className="font-display text-2xl font-bold tracking-[-0.04em] text-[#0b2a6f]">All Access</h3>
             <WasPrice regular={ALL_ACCESS_MONTHLY_CENTS} now={allAccessNow} className="mt-5 block text-lg" />
             <p className={`${allAccessNow < ALL_ACCESS_MONTHLY_CENTS ? "mt-0" : "mt-5"} font-display text-4xl font-bold tracking-[-0.05em] text-[#0b2a6f]`}>
@@ -120,6 +129,7 @@ export function PricingSection() {
           </article>
 
           <article className={`${cardBase} border-slate-200`}>
+            {PROMO ? <span className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full bg-[#c1272d] px-3 py-1 text-[0.6875rem] font-extrabold uppercase tracking-wide text-white shadow-[0_8px_20px_-8px_rgba(193,39,45,0.9)]"><Gift aria-hidden="true" className="h-3 w-3" /> Preço de Natal</span> : null}
             <h3 className="font-display text-2xl font-bold tracking-[-0.04em] text-[#0b2a6f]">Acesso vitalício</h3>
             <p className="mt-5 font-display text-4xl font-bold tracking-[-0.05em] text-[#0b2a6f]">
               <span className="mr-1.5 text-base font-semibold tracking-normal text-slate-500">a partir de</span>
@@ -153,9 +163,9 @@ export function PricingSection() {
           </article>
         </div>
 
-        <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-5 text-slate-500 sm:text-sm">
-          Valores em reais. Veja as condições na{" "}
-          <a href="/cancelamento-e-reembolso" className="font-semibold text-[#0b56bd] underline underline-offset-2">Política de Cancelamento e Reembolso</a>.
+        <p className={`mx-auto mt-8 max-w-2xl text-center text-xs leading-5 sm:text-sm ${PROMO ? "pb-6 text-slate-300" : "text-slate-500"}`}>
+          {PROMO ? `Preços de Natal válidos até ${PROMO.endsLabel}. ` : null}Valores em reais. Veja as condições na{" "}
+          <a href="/cancelamento-e-reembolso" className={`font-semibold underline underline-offset-2 ${PROMO ? "text-[#8be0ff]" : "text-[#0b56bd]"}`}>Política de Cancelamento e Reembolso</a>.
         </p>
       </div>
     </section>
