@@ -338,3 +338,26 @@
 @media (prefers-reduced-motion: reduce) {
   .labs-eye, .labs-live, .labs-alarm, .labs-flow-dots { animation: none; }
 }
+
+/* Natal 2026: neve e luzes da faixa da promoção. Some com movimento reduzido. */
+@keyframes natalSnow {
+  from { transform: translate3d(0, -12%, 0); }
+  to { transform: translate3d(var(--natal-drift, 12px), 112vh, 0); }
+}
+@keyframes natalTwinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.45; filter: brightness(0.8); }
+}
+.natal-flake {
+  position: absolute;
+  top: -6%;
+  border-radius: 9999px;
+  background: #ffffff;
+  animation: natalSnow linear infinite;
+  will-change: transform;
+}
+.natal-bulb { animation: natalTwinkle 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .natal-flake { display: none; }
+  .natal-bulb { animation: none; }
+}

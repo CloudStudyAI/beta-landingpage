@@ -1,4 +1,5 @@
 import { AppSection } from "../components/launch/app-section";
+import { ChristmasPromoSection } from "../components/launch/christmas-promo-section";
 import { CertificationPathsSection } from "../components/launch/certification-paths-section";
 import { ComingCloudsSection } from "../components/launch/coming-clouds-section";
 import { DashboardScrollFilm } from "../components/launch/dashboard-scroll-film";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <LaunchHeader />
       <LaunchHero />
       <LaunchNumbers />
+      <ChristmasPromoSection />
       <DashboardScrollFilm />
       <AppSection />
       <LabsSection />
