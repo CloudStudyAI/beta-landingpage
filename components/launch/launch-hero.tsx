@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Gift } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { certificationAccents } from "../../lib/certification-accents";
 import { START_URL } from "../../lib/launch-links";
+import { ALL_ACCESS_MONTHLY_CENTS, PROMO, currentCents, formatBrl } from "../../lib/launch-pricing";
+import { LightString, NimboChristmasOutfit, Snowfall } from "./christmas";
 import { useReducedMotionSafe } from "../../lib/use-reduced-motion-safe";
 
 const trailSteps = [
@@ -119,9 +121,11 @@ export function LaunchHero() {
         {/* Brilho na cor da certificação em destaque; troca junto com o mapa. */}
         <div className="absolute left-1/2 top-[18rem] h-[34rem] w-[48rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl transition-colors duration-700 sm:top-[22rem] sm:w-[70rem]" style={{ backgroundColor: accent }} />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
+        <Snowfall count={30} />
       </div>
+      <LightString className="top-[6.75rem] h-12 sm:top-[7.75rem] sm:h-16" />
 
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-28 text-center sm:px-8 sm:pt-36 lg:pt-44">
+      <div className={`mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-8 ${PROMO ? "pt-44 sm:pt-52 lg:pt-56" : "pt-28 sm:pt-36 lg:pt-44"}`}>
         <div className="flex flex-col items-center gap-3">
           <ul aria-label="As 12 certificações AWS da CloudStudy" className="flex items-center justify-center pl-2 sm:pl-3">
             {heroMaps.map((map, index) => {
@@ -153,6 +157,14 @@ export function LaunchHero() {
           </p>
         </div>
 
+        {PROMO ? (
+          <a href="#planos" className={`mt-6 inline-flex items-center gap-2 rounded-full border border-[#ff5a5f]/50 bg-[#ff5a5f]/15 px-4 py-2 text-sm font-bold text-[#ffd9da] transition-colors hover:bg-[#ff5a5f]/25 ${focusRing}`}>
+            <Gift aria-hidden="true" className="h-4 w-4 text-[#ff8a8d]" />
+            {PROMO.title}
+            <span className="rounded-full bg-[#ff5a5f] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white">{PROMO.discountLabel}</span>
+          </a>
+        ) : null}
+
         <h1 id="launch-hero-title" className="mt-6 max-w-4xl text-balance font-display text-[2.4rem] font-extrabold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl lg:text-[4.25rem]">
           Estude AWS sabendo exatamente o{" "}
           <span className="bg-gradient-to-r from-[#5aa9ff] to-[#8be0ff] bg-clip-text text-transparent">próximo passo.</span>
@@ -165,11 +177,20 @@ export function LaunchHero() {
           <a href={START_URL} data-cta="experimentar" data-cta-position="hero" className={`inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#0b56bd] bg-[#1479ff] px-8 py-3 text-base font-bold text-white shadow-[0_14px_40px_-14px_rgba(20,121,255,0.9)] transition-colors hover:bg-[#0967e5] ${focusRing}`}>
             Experimentar grátis <ArrowRight aria-hidden="true" className="h-5 w-5" />
           </a>
-          <a href="#produto" className={`inline-flex min-h-14 items-center justify-center rounded-2xl border-2 border-white/25 px-7 py-3 text-base font-bold text-white transition-colors hover:bg-white/10 ${focusRing}`}>
-            Ver como funciona
-          </a>
+          {PROMO ? (
+            <a href="#planos" className={`inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#b93236] bg-[#ff5a5f] px-7 py-3 text-base font-bold text-white transition-colors hover:bg-[#f0484d] ${focusRing}`}>
+              <Gift aria-hidden="true" className="h-5 w-5" /> Ver preços de Natal
+            </a>
+          ) : (
+            <a href="#produto" className={`inline-flex min-h-14 items-center justify-center rounded-2xl border-2 border-white/25 px-7 py-3 text-base font-bold text-white transition-colors hover:bg-white/10 ${focusRing}`}>
+              Ver como funciona
+            </a>
+          )}
         </div>
-        <p className="mt-4 text-sm font-semibold text-slate-400">Sem cartão de crédito. Crie sua conta e escolha uma certificação.</p>
+        <p className="mt-4 text-sm font-semibold text-slate-400">
+          Sem cartão de crédito. Crie sua conta e escolha uma certificação.
+          {PROMO ? <span className="mt-1 block text-[#ffd166]">No Natal: All Access por {formatBrl(currentCents("all-access-monthly", ALL_ACCESS_MONTHLY_CENTS))} no 1º mês, até {PROMO.endsLabel}.</span> : null}
+        </p>
       </div>
 
       <div className="relative z-10 mx-auto -mb-20 mt-10 max-w-6xl px-3 sm:-mb-28 sm:mt-14 sm:px-8 lg:-mb-32">
@@ -240,6 +261,7 @@ export function LaunchHero() {
                 transition={reduce ? { duration: 0 } : { duration: 4.6, ease: "easeInOut", repeat: Infinity }}
               >
                 <Image src="/launch-assets/robot-hero.webp" alt="Nimbo, mentor da CloudStudy, apresentando a jornada de estudos." width={960} height={960} priority sizes="(min-width: 1024px) 176px, (min-width: 640px) 160px, 112px" className="h-auto w-full drop-shadow-[0_18px_22px_rgba(0,0,0,0.5)]" />
+                <NimboChristmasOutfit pose="hero" id="nimbo-hero" />
               </motion.div>
             </div>
 
