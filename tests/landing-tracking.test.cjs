@@ -163,6 +163,21 @@ test("public prices on the landing match the commercial catalog", () => {
   assert.match(pricing.formatBrl(15990).replace(/\s/g, " "), /^R\$ 159,90$/);
 });
 
+test("without a campaign every price is the regular one, and a campaign never raises a price", () => {
+  const pricing = loadModule("lib/launch-pricing.ts");
+  const regular = { "all-access-monthly": pricing.ALL_ACCESS_MONTHLY_CENTS, ...pricing.LIFETIME_PRICES_CENTS };
+  if (pricing.PROMO === null) {
+    assert.deepEqual(Object.keys(pricing.PROMO_PRICES_CENTS), []);
+    for (const [key, cents] of Object.entries(regular)) assert.equal(pricing.currentCents(key, cents), cents, key);
+    return;
+  }
+  for (const [key, cents] of Object.entries(pricing.PROMO_PRICES_CENTS)) {
+    assert.ok(Object.hasOwn(regular, key), `${key} has a promo price but no regular price`);
+    assert.ok(cents < regular[key], `${key} promo price is not lower than the regular price`);
+  }
+  for (const [key, cents] of Object.entries(regular)) assert.ok(pricing.currentCents(key, cents) <= cents, key);
+});
+
 test("landing copy keeps the free-experience promise and never publishes real phone numbers", () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, "../", file), "utf8");
   // a promessa do anúncio não pode voltar a dizer que toda aula exige contratação
